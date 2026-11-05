@@ -16,7 +16,7 @@ public class Launcher extends Application {
     GridPane grid = new GridPane();
 
     public static int ROWS = 9;
-    public static int COLS = 9;
+    public static int COLS = 13;
 
     @Override
     public void start(Stage stage) {
@@ -67,9 +67,5 @@ public class Launcher extends Application {
         stage.setScene(scene);
         stage.show();
 
-    }
-
-    public static void main(String[] args) {
-        launch(args);
     }
 }
