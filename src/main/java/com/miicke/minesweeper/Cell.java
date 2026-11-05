@@ -29,6 +29,10 @@ public class Cell extends Button {
         return revealed;
     }
 
+    public boolean isFlag() {
+        return flag;
+    }
+
     public Cell() {
         super();
         setFont(Font.font("Arial", FontWeight.BOLD, 12));
@@ -58,7 +62,7 @@ public class Cell extends Button {
         if(!Launcher.game.isPlaying)
         {
             Launcher.game.isPlaying = true;
-            Launcher.game.placeBombs(20, this);
+            Launcher.game.placeBombs(10, this);
         }
 
         if (bomb) {
@@ -66,9 +70,7 @@ public class Cell extends Button {
             return;
         }
         reveal();
-
         Launcher.game.clearAdjacentCells(this);
-        System.out.println(Launcher.game.findCellPos(this)[0] + ":" + Launcher.game.findCellPos(this)[1]);
     }
 
     public void reset() {

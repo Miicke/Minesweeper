@@ -26,7 +26,7 @@ public class Game {
             }
 
             cell.placeBomb();
-            cell.setText("o");
+            //cell.setText("o");
 
             addedBombs++;
         }
@@ -61,11 +61,11 @@ public class Game {
         List<Cell> adjacentCells = new ArrayList<>();
         System.out.println(cellPos[0]);
         for (int i = -1; i <= 1; i++) {
-            if (cellPos[0] + i < 0 || cellPos[0] + i > cells.length)
+            if (cellPos[0] + i < 0 || cellPos[0] + i >= cells.length)
                 continue;
             //System.out.println("SS");
             for (int j = -1; j <= 1; j++) {
-                if (cellPos[1] + j < 0 || cellPos[1] + j > cells[0].length)
+                if (cellPos[1] + j < 0 || cellPos[1] + j >= cells[0].length)
                     continue;
                 if(i == 0 && j == 0)
                     continue;
@@ -91,17 +91,22 @@ public class Game {
             if(c.isRevealed())
                 continue;
             c.reveal();
+            if(getAdjacentBombs(c) == 0 && getAdjacentFlags(c) == 0) {
+                clearAdjacentCells(c);
+            }
         }
+
+
     }
 
     public int getAdjacentBombs(Cell cell) {
         int totalBombs = 0;
         int[] cellPos = findCellPos(cell);
         for (int i = -1; i <= 1; i++) {
-            if (cellPos[0] + i < 0 || cellPos[0] + i > cells.length)
+            if (cellPos[0] + i < 0 || cellPos[0] + i >= cells.length)
                 continue;
             for (int j = -1; j <= 1; j++) {
-                if (cellPos[1] + j < 0 || cellPos[1] + j > cells[0].length)
+                if (cellPos[1] + j < 0 || cellPos[1] + j >= cells[0].length)
                     continue;
                 if(i == 0 && j == 0)
                     continue;
@@ -110,5 +115,23 @@ public class Game {
             }
         }
         return totalBombs;
+    }
+
+    public int getAdjacentFlags(Cell cell) {
+        int totalFlags = 0;
+        int[] cellPos = findCellPos(cell);
+        for (int i = -1; i <= 1; i++) {
+            if (cellPos[0] + i < 0 || cellPos[0] + i >= cells.length)
+                continue;
+            for (int j = -1; j <= 1; j++) {
+                if (cellPos[1] + j < 0 || cellPos[1] + j >= cells[0].length)
+                    continue;
+                if(i == 0 && j == 0)
+                    continue;
+                if (getCellAtPos(cellPos[0] + i, cellPos[1] + j).isFlag())
+                    totalFlags++;
+            }
+        }
+        return totalFlags;
     }
 }
