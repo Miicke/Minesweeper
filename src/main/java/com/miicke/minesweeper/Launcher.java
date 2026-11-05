@@ -15,6 +15,8 @@ public class Launcher extends Application {
     public static Game game;
     GridPane grid = new GridPane();
 
+    public static Button resetButton;
+
     public static int ROWS = 9;
     public static int COLS = 13;
 
@@ -25,23 +27,24 @@ public class Launcher extends Application {
         stage.setTitle("MineSweeper");
         stage.setResizable(false);
         stage.setHeight(600);
-        stage.setWidth(400);
+        stage.setWidth(360);
 
         VBox layout = new VBox();
         layout.setAlignment(Pos.TOP_CENTER);
-        layout.setStyle("-fx-background-color: #aaaaaa");
+        layout.setStyle("-fx-background-color: #869592");
 
         HBox header = new HBox();
         header.setAlignment(Pos.CENTER);
         header.setSpacing(20);
         header.setMinHeight(100);
 
-        Text playedDuration = new Text("Current: 00:00");
+        Text playedDuration = new Text("Time:\n00:00");
 
-        Button resetButton = new Button("Reset");
+        resetButton = new Button("\uD83D\uDE00");
+
         resetButton.setOnAction(event -> game.resetGame());
 
-        Text bestTime = new Text("Best: 00:00");
+        Text bestTime = new Text("Best:\n00:00");
 
         header.setStyle("-fx-font: normal bold 20px 'Arial' ");
         header.autosize();

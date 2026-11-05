@@ -12,17 +12,19 @@ public class Cell extends Button {
     private boolean revealed = false;
 
     public void reveal() {
-        if (isRevealed() || isBomb())
+        if (isRevealed() || isBomb() || isFlag())
             return;
         revealed = true;
-
+        if(Launcher.game.hasClearedBoard()){
+            Launcher.game.win();
+        }
         if (Launcher.game.getAdjacentBombs(this) > 0 ) {
             int totalBombs = Launcher.game.getAdjacentBombs(this);
-            System.out.println("fount a total of " + totalBombs);
             setText(String.valueOf(totalBombs));
         }
-
         setDisable(true);
+        setStyle("-fx-background-color: #BBBBBB;" +
+                "-fx-opacity: 1;");
     }
 
     public boolean isRevealed() {
@@ -36,7 +38,7 @@ public class Cell extends Button {
     public Cell() {
         super();
         setFont(Font.font("Arial", FontWeight.BOLD, 12));
-
+        reset();
         setOnMouseClicked(this::onClick);
     }
 
@@ -52,7 +54,7 @@ public class Cell extends Button {
                 setText("");
             } else {
                 flag = true;
-                setText("F");
+                setText("\uD83D\uDEA9");
             }
             return;
         }
@@ -62,11 +64,12 @@ public class Cell extends Button {
         if(!Launcher.game.isPlaying)
         {
             Launcher.game.isPlaying = true;
-            Launcher.game.placeBombs(10, this);
+            Launcher.game.placeBombs(this);
         }
 
         if (bomb) {
             System.out.println("GameOver");
+            Launcher.game.gameOver(this);
             return;
         }
         reveal();
@@ -75,8 +78,11 @@ public class Cell extends Button {
 
     public void reset() {
         setText("");
-        setDisabled(false);
+        setStyle("-fx-border-color: black; -fx-border-width: 1px; -fx-border-style: solid;");
+        setDisable(false);
         bomb = false;
+        flag = false;
+        revealed = false;
     }
 
     public boolean isBomb() {
