@@ -7,12 +7,21 @@ import javafx.scene.control.Button;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
 public class Launcher extends Application {
 
+    public static Game game;
+    GridPane grid = new GridPane();
+
+    public static int ROWS = 9;
+    public static int COLS = 9;
+
     @Override
     public void start(Stage stage) {
+        game = new Game(ROWS, COLS);
+
         stage.setTitle("MineSweeper");
         stage.setResizable(false);
         stage.setHeight(600);
@@ -20,32 +29,44 @@ public class Launcher extends Application {
 
         VBox layout = new VBox();
         layout.setAlignment(Pos.TOP_CENTER);
+        layout.setStyle("-fx-background-color: #aaaaaa");
 
         HBox header = new HBox();
-        header.setAlignment(Pos.TOP_CENTER);
+        header.setAlignment(Pos.CENTER);
+        header.setSpacing(20);
         header.setMinHeight(100);
-        header.setStyle("-fx-background-color: #aaaaaa");
 
+        Text playedDuration = new Text("Current: 00:00");
 
-        GridPane grid = new GridPane();
+        Button resetButton = new Button("Reset");
+        resetButton.setOnAction(event -> game.resetGame());
+
+        Text bestTime = new Text("Best: 00:00");
+
+        header.setStyle("-fx-font: normal bold 20px 'Arial' ");
+        header.autosize();
+        header.getChildren().addAll(playedDuration, resetButton, bestTime);
+
         grid.setAlignment(Pos.CENTER);
-        grid.setHgap(0);
-        grid.setVgap(0);
 
-        for (int i = 0; i < 10; i++) {
-            for (int j = 0; j < 10; j++) {
-                Button cell = new Button();
-                cell.setPrefSize(32, 32);
-                grid.add(cell, i, j);
+        //Initialize cell grid
+        for (int i = 0; i < ROWS; i++) {
+            for (int j = 0; j < COLS; j++) {
+                Cell cell = new Cell();
+                cell.setMinSize(32, 32);
+                cell.setMaxSize(32, 32);
+                game.cells[i][j] = cell; //Add cell to game object
+                grid.add(game.cells[i][j], i, j);
+
             }
         }
-        grid.setStyle("-fx-background-color: #030303;");
         layout.getChildren().addAll(header, grid);
 
         Scene scene = new Scene(layout);
 
         stage.setScene(scene);
         stage.show();
+
     }
 
     public static void main(String[] args) {
