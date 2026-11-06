@@ -154,7 +154,7 @@ public class Game {
                 if (c.isRevealed())
                     clearedTiles++;
 
-        return clearedTiles == (cells.length * cells[0].length) - BOMBS;
+        return clearedTiles == (Launcher.COLS * Launcher.ROWS) - BOMBS;
     }
 
     public void win() {

@@ -31,13 +31,12 @@ public class Launcher extends Application {
 
         VBox layout = new VBox();
         layout.setAlignment(Pos.TOP_CENTER);
-        layout.setStyle("-fx-background-color: #869592");
+        layout.setStyle("-fx-background-color: #46545b");
 
         HBox header = new HBox();
         header.setAlignment(Pos.CENTER);
         header.setSpacing(20);
-        header.setMinHeight(100);
-
+        header.setPrefHeight(80);
         Text playedDuration = new Text("Time:\n00:00");
 
         resetButton = new Button("\uD83D\uDE00");
@@ -46,18 +45,23 @@ public class Launcher extends Application {
 
         Text bestTime = new Text("Best:\n00:00");
 
-        header.setStyle("-fx-font: normal bold 20px 'Arial' ");
-        header.autosize();
+        header.setStyle("-fx-font: normal bold 20px 'Arial'");
         header.getChildren().addAll(playedDuration, resetButton, bestTime);
 
         grid.setAlignment(Pos.CENTER);
+        grid.setStyle("-fx-border-width: 1px;" +
+                " -fx-border-style: none;" +
+                " -fx-border-radius: 0;" +
+                " -fx-background-radius: 0;" +
+                " -fx-focus-color: transparent;" +
+                " -fx-faint-focus-color: transparent;");
 
         //Initialize cell grid
         for (int i = 0; i < ROWS; i++) {
             for (int j = 0; j < COLS; j++) {
                 Cell cell = new Cell();
-                cell.setMinSize(32, 32);
-                cell.setMaxSize(32, 32);
+                cell.setMinSize(36,36);
+                cell.setMaxSize(36,36);
                 game.cells[i][j] = cell; //Add cell to game object
                 grid.add(game.cells[i][j], i, j);
 

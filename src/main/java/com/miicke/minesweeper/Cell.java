@@ -23,8 +23,8 @@ public class Cell extends Button {
             setText(String.valueOf(totalBombs));
         }
         setDisable(true);
-        setStyle("-fx-background-color: #BBBBBB;" +
-                "-fx-opacity: 1;");
+
+        setStyle("-fx-background-color: #BBBBBB; -fx-opacity: 1.0; -fx-background-radius: 0;");
     }
 
     public boolean isRevealed() {
@@ -78,7 +78,11 @@ public class Cell extends Button {
 
     public void reset() {
         setText("");
-        setStyle("-fx-border-color: black; -fx-border-width: 1px; -fx-border-style: solid;");
+        setStyle("-fx-border-color: black;" +
+                " -fx-border-width: 1px;" +
+                " -fx-border-style: solid;" +
+                " -fx-border-radius: 0;" +
+                " -fx-background-radius: 0;");
         setDisable(false);
         bomb = false;
         flag = false;
