@@ -10,7 +10,6 @@ public class Timer {
     Runnable task = () -> {
         try {
             while(!Thread.currentThread().isInterrupted()) {
-                System.out.println("seconds passed: " + secondsPassed);
                 Thread.sleep(1000);
                 secondsPassed++;
                 Launcher.updateCurrentTime(secondsPassed);
@@ -29,6 +28,8 @@ public class Timer {
     }
 
     public void stop() {
+        if (thread == null)
+            return;
         if(thread.isAlive())
             thread.interrupt();
     }

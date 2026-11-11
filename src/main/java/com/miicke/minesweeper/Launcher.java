@@ -14,25 +14,30 @@ public class Launcher extends Application {
 
     public static Game game;
     GridPane grid = new GridPane();
-
+    public static Stage primaryStage;
     public static Button resetButton;
 
     public static int ROWS = 9;
     public static int COLS = 13;
 
     static Text playedDuration = new Text("Time:\n00:00");
-    static Text bestTime = new Text("Best:\n00:00");
+    static Text flagsLegs = new Text("Bombs left:\n" + 40);
 
     public static void updateCurrentTime(int seconds) {
         playedDuration.setText("Time:\n" + String.format("%02d",seconds/60) + ":" + String.format("%02d", seconds%60));
     }
 
-    public static void updateBestTime(int seconds) {
-        bestTime.setText("Best:\n" + String.format("%02d",seconds/60) + ":" + String.format("%02d", seconds%60));
+    public static void updateFlagsLeft() {
+        flagsLegs.setText("Flags:\n" + String.format("%02d", game.getTotalBombs() - game.flagsPlaced()));
+    }
+
+    public static void updateTitleScore() {
+        primaryStage.setTitle("MineSweeper - Best score: " + game.getBestTime());
     }
 
     @Override
     public void start(Stage stage) {
+        primaryStage = stage;
         game = new Game(ROWS, COLS);
 
         stage.setTitle("MineSweeper");
@@ -53,10 +58,8 @@ public class Launcher extends Application {
 
         resetButton.setOnAction(event -> game.resetGame());
 
-
-
         header.setStyle("-fx-font: normal bold 20px 'Arial'");
-        header.getChildren().addAll(playedDuration, resetButton, bestTime);
+        header.getChildren().addAll(flagsLegs, resetButton, playedDuration);
 
         grid.setAlignment(Pos.CENTER);
         grid.setStyle("-fx-border-width: 1px;" +
@@ -72,8 +75,8 @@ public class Launcher extends Application {
                 Cell cell = new Cell();
                 cell.setMinSize(36,36);
                 cell.setMaxSize(36,36);
-                game.cells[i][j] = cell; //Add cell to game object
-                grid.add(game.cells[i][j], i, j);
+                Game.cells[i][j] = cell; //Add cell to game object
+                grid.add(Game.cells[i][j], i, j);
 
             }
         }

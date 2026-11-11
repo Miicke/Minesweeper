@@ -56,6 +56,7 @@ public class Cell extends Button {
                 flag = true;
                 setText("\uD83D\uDEA9");
             }
+            Launcher.updateFlagsLeft();
             return;
         }
         if (flag)

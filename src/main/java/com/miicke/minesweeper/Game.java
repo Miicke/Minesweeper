@@ -5,13 +5,32 @@ import java.util.List;
 import java.util.Random;
 
 public class Game {
-    public Cell[][] cells;
+    static public Cell[][] cells;
     Random rand = new Random();
     public boolean isPlaying = false;
     Timer timer = new Timer();
-    int bestTime = 9999;
+    private int bestTime = 9999;
 
-    private int BOMBS = 16;
+    public int getBestTime() {
+        return bestTime;
+    }
+
+    public int flagsPlaced() {
+        int flags = 0;
+        for (int i = 0; i < Launcher.ROWS; i++) {
+            for (int j = 0; j < Launcher.COLS; j++)
+                if(cells[i][j].isFlag())
+                    flags++;
+        }
+        System.out.println("Flags counts" + flags);
+        return flags;
+    }
+
+    private int BOMBS = 20;
+
+    public int getTotalBombs() {
+        return BOMBS;
+    }
 
     public Game(int rows, int columns) {
         cells = new Cell[rows][columns];
@@ -32,6 +51,7 @@ public class Game {
             cell.placeBomb();
             addedBombs++;
         }
+        Launcher.updateFlagsLeft();
         timer.start();
     }
 
@@ -47,7 +67,7 @@ public class Game {
         timer.stop();
     }
 
-    public int[] findCellPos(Cell cell) {
+    private int[] findCellPos(Cell cell) {
         //return position of cell in 2D array
         for (int i = 0; i < Launcher.ROWS; i++) {
             for (int j = 0; j < Launcher.COLS; j++) {
@@ -58,14 +78,15 @@ public class Game {
         return null;
     }
 
-    public Cell getCellAtPos(int row, int col) {
+    private Cell getCellAtPos(int row, int col) {
         return cells[row][col];
     }
 
-    public List<Cell> getAdjacentCells(Cell cell) {
+    private List<Cell> getAdjacentCells(Cell cell) {
         int[] cellPos = findCellPos(cell);
+        if (cellPos == null)
+            return null;
         List<Cell> adjacentCells = new ArrayList<>();
-        System.out.println(cellPos[0]);
         for (int i = -1; i <= 1; i++) {
             if (cellPos[0] + i < 0 || cellPos[0] + i >= cells.length)
                 continue;
@@ -86,6 +107,8 @@ public class Game {
         if(getAdjacentBombs(cell) > 0)
             return;
         List<Cell> adjacentCells = getAdjacentCells(cell);
+        if (adjacentCells == null)
+            return;
         int revealedCount = 0;
         for (Cell c : adjacentCells) {
             if (!c.isRevealed())
@@ -103,12 +126,13 @@ public class Game {
             }
         }
 
-
     }
 
     public int getAdjacentBombs(Cell cell) {
         int totalBombs = 0;
         int[] cellPos = findCellPos(cell);
+        if (cellPos == null)
+            return -1;
         for (int i = -1; i <= 1; i++) {
             if (cellPos[0] + i < 0 || cellPos[0] + i >= cells.length)
                 continue;
@@ -127,6 +151,8 @@ public class Game {
     public int getAdjacentFlags(Cell cell) {
         int totalFlags = 0;
         int[] cellPos = findCellPos(cell);
+        if(cellPos == null)
+            return -1;
         for (int i = -1; i <= 1; i++) {
             if (cellPos[0] + i < 0 || cellPos[0] + i >= cells.length)
                 continue;
@@ -173,8 +199,7 @@ public class Game {
                     c.setText("★");
         if(bestTime > timer.getSecondsPassed()) {
             bestTime = timer.getSecondsPassed();
-            Launcher.updateBestTime(bestTime);
-
+            Launcher.updateTitleScore();
         }
         timer.stop();
     }
