@@ -20,6 +20,17 @@ public class Launcher extends Application {
     public static int ROWS = 9;
     public static int COLS = 13;
 
+    static Text playedDuration = new Text("Time:\n00:00");
+    static Text bestTime = new Text("Best:\n00:00");
+
+    public static void updateCurrentTime(int seconds) {
+        playedDuration.setText("Time:\n" + String.format("%02d",seconds/60) + ":" + String.format("%02d", seconds%60));
+    }
+
+    public static void updateBestTime(int seconds) {
+        bestTime.setText("Best:\n" + String.format("%02d",seconds/60) + ":" + String.format("%02d", seconds%60));
+    }
+
     @Override
     public void start(Stage stage) {
         game = new Game(ROWS, COLS);
@@ -37,13 +48,12 @@ public class Launcher extends Application {
         header.setAlignment(Pos.CENTER);
         header.setSpacing(20);
         header.setPrefHeight(80);
-        Text playedDuration = new Text("Time:\n00:00");
 
         resetButton = new Button("\uD83D\uDE00");
 
         resetButton.setOnAction(event -> game.resetGame());
 
-        Text bestTime = new Text("Best:\n00:00");
+
 
         header.setStyle("-fx-font: normal bold 20px 'Arial'");
         header.getChildren().addAll(playedDuration, resetButton, bestTime);

@@ -8,6 +8,8 @@ public class Game {
     public Cell[][] cells;
     Random rand = new Random();
     public boolean isPlaying = false;
+    Timer timer = new Timer();
+    int bestTime = 9999;
 
     private int BOMBS = 16;
 
@@ -30,6 +32,7 @@ public class Game {
             cell.placeBomb();
             addedBombs++;
         }
+        timer.start();
     }
 
     public void resetGame() {
@@ -40,6 +43,8 @@ public class Game {
             }
         }
         Launcher.resetButton.setText("\uD83D\uDE00");
+        Launcher.updateCurrentTime(0);
+        timer.stop();
     }
 
     public int[] findCellPos(Cell cell) {
@@ -146,6 +151,7 @@ public class Game {
                 cells[i][j].setDisable(true);
             }
         }
+        timer.stop();
         Launcher.resetButton.setText("\uD83D\uDE35");
     }
 
@@ -165,5 +171,11 @@ public class Game {
             for(Cell c : cell)
                 if(c.isBomb())
                     c.setText("★");
+        if(bestTime > timer.getSecondsPassed()) {
+            bestTime = timer.getSecondsPassed();
+            Launcher.updateBestTime(bestTime);
+
+        }
+        timer.stop();
     }
 }
