@@ -78,6 +78,8 @@ public class Game {
     }
 
     public void clearAdjacentCells(Cell cell) {
+        if(getAdjacentBombs(cell) > 0)
+            return;
         List<Cell> adjacentCells = getAdjacentCells(cell);
         int revealedCount = 0;
         for (Cell c : adjacentCells) {
