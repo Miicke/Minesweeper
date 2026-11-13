@@ -12,7 +12,7 @@ public class Timer {
             while(!Thread.currentThread().isInterrupted()) {
                 Thread.sleep(1000);
                 secondsPassed++;
-                Launcher.updateCurrentTime(secondsPassed);
+                GameView.updateCurrentTime(secondsPassed);
             }
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();

@@ -17,19 +17,13 @@ public class Game {
 
     public int flagsPlaced() {
         int flags = 0;
-        for (int i = 0; i < Launcher.ROWS; i++) {
-            for (int j = 0; j < Launcher.COLS; j++)
+        for (int i = 0; i < Settings.ROWS; i++) {
+            for (int j = 0; j < Settings.COLS; j++)
                 if(cells[i][j].isFlag())
                     flags++;
         }
         System.out.println("Flags counts" + flags);
         return flags;
-    }
-
-    private int BOMBS = 20;
-
-    public int getTotalBombs() {
-        return BOMBS;
     }
 
     public Game(int rows, int columns) {
@@ -39,9 +33,9 @@ public class Game {
     public void placeBombs(Cell clicked) {
         int addedBombs = 0;
 
-        while (addedBombs < BOMBS) {
-            int randRow = rand.nextInt(0, Launcher.ROWS);
-            int randCol = rand.nextInt(0, Launcher.COLS);
+        while (addedBombs < Settings.BOMBS) {
+            int randRow = rand.nextInt(0, Settings.ROWS);
+            int randCol = rand.nextInt(0, Settings.COLS);
 
             Cell cell = cells[randRow][randCol];
 
@@ -51,26 +45,26 @@ public class Game {
             cell.placeBomb();
             addedBombs++;
         }
-        Launcher.updateFlagsLeft();
+        GameView.updateFlagsLeft();
         timer.start();
     }
 
     public void resetGame() {
         isPlaying = false;
-        for (int i = 0; i < Launcher.ROWS; i++) {
-            for (int j = 0; j < Launcher.COLS; j++) {
+        for (int i = 0; i < Settings.ROWS; i++) {
+            for (int j = 0; j < Settings.COLS; j++) {
                 cells[i][j].reset();
             }
         }
-        Launcher.resetButton.setText("\uD83D\uDE00");
-        Launcher.updateCurrentTime(0);
+        GameView.resetButton.setText("\uD83D\uDE00");
+        GameView.updateCurrentTime(0);
         timer.stop();
     }
 
     private int[] findCellPos(Cell cell) {
         //return position of cell in 2D array
-        for (int i = 0; i < Launcher.ROWS; i++) {
-            for (int j = 0; j < Launcher.COLS; j++) {
+        for (int i = 0; i < Settings.ROWS; i++) {
+            for (int j = 0; j < Settings.COLS; j++) {
                 if(cells[i][j] == cell)
                     return new int[] {i, j};
             }
@@ -169,8 +163,8 @@ public class Game {
     }
 
     public void gameOver(Cell clickedCell) {
-        for (int i = 0; i < Launcher.ROWS; i++) {
-            for (int j = 0; j < Launcher.COLS; j++) {
+        for (int i = 0; i < Settings.ROWS; i++) {
+            for (int j = 0; j < Settings.COLS; j++) {
                 clickedCell.setStyle("-fx-background-color: #AA0000;");
                 if(cells[i][j].isBomb())
                     cells[i][j].setText("\uD83D\uDCA3");
@@ -178,7 +172,7 @@ public class Game {
             }
         }
         timer.stop();
-        Launcher.resetButton.setText("\uD83D\uDE35");
+        GameView.resetButton.setText("\uD83D\uDE35");
     }
 
     public boolean hasClearedBoard() {
@@ -188,7 +182,7 @@ public class Game {
                 if (c.isRevealed())
                     clearedTiles++;
 
-        return clearedTiles == (Launcher.COLS * Launcher.ROWS) - BOMBS;
+        return clearedTiles == (Settings.COLS * Settings.ROWS) - Settings.BOMBS;
     }
 
     public void win() {
