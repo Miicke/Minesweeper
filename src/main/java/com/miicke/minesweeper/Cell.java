@@ -49,13 +49,13 @@ public class Cell extends Button {
         if(e.getButton() == MouseButton.SECONDARY) {
             if (!Launcher.game.isPlaying)
                 return;
-            if (flag) {
-                flag = false;
+
+            if (flag)
                 setText("");
-            } else {
-                flag = true;
+            else
                 setText("\uD83D\uDEA9");
-            }
+
+            flag = !flag;
             Launcher.gameView.updateFlagsLeft();
             return;
         }
@@ -69,7 +69,6 @@ public class Cell extends Button {
         }
 
         if (bomb) {
-            System.out.println("GameOver");
             Launcher.game.gameOver(this);
             return;
         }

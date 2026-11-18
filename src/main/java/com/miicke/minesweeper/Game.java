@@ -22,7 +22,6 @@ public class Game {
                 if(cells[i][j].isFlag())
                     flags++;
         }
-        System.out.println("Flags counts" + flags);
         return flags;
     }
 
@@ -62,7 +61,6 @@ public class Game {
     }
 
     private int[] findCellPos(Cell cell) {
-        //return position of cell in 2D array
         for (int i = 0; i < Settings.ROWS; i++) {
             for (int j = 0; j < Settings.COLS; j++) {
                 if(cells[i][j] == cell)
@@ -85,9 +83,7 @@ public class Game {
             if (cellPos[0] + i < 0 || cellPos[0] + i >= cells.length)
                 continue;
             for (int j = -1; j <= 1; j++) {
-                if (cellPos[1] + j < 0 || cellPos[1] + j >= cells[0].length)
-                    continue;
-                if(i == 0 && j == 0)
+                if (cellPos[1] + j < 0 || cellPos[1] + j >= cells[0].length || (i == 0 && j == 0))
                     continue;
                 adjacentCells.add(getCellAtPos(cellPos[0] + i, cellPos[1] + j));
             }
@@ -102,13 +98,6 @@ public class Game {
             return;
         List<Cell> adjacentCells = getAdjacentCells(cell);
         if (adjacentCells == null)
-            return;
-        int revealedCount = 0;
-        for (Cell c : adjacentCells) {
-            if (!c.isRevealed())
-                revealedCount++;
-        }
-        if (revealedCount == 0)
             return;
 
         for(Cell c : adjacentCells) {
