@@ -45,7 +45,7 @@ public class Game {
             cell.placeBomb();
             addedBombs++;
         }
-        GameView.updateFlagsLeft();
+        Launcher.gameView.updateFlagsLeft();
         timer.start();
     }
 
@@ -56,8 +56,8 @@ public class Game {
                 cells[i][j].reset();
             }
         }
-        GameView.resetButton.setText("\uD83D\uDE00");
-        GameView.updateCurrentTime(0);
+        Launcher.gameView.resetButton.setText("\uD83D\uDE00");
+        Launcher.gameView.updateCurrentTime(0);
         timer.stop();
     }
 
@@ -172,7 +172,7 @@ public class Game {
             }
         }
         timer.stop();
-        GameView.resetButton.setText("\uD83D\uDE35");
+        Launcher.gameView.resetButton.setText("\uD83D\uDE35");
     }
 
     public boolean hasClearedBoard() {

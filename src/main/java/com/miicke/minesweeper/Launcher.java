@@ -7,6 +7,7 @@ public class Launcher extends Application {
 
     public static Game game;
     public static Stage primaryStage;
+    public static GameView gameView;
 
     public static void updateTitleScore() {
         primaryStage.setTitle("MineSweeper - Best score: " + game.getBestTime());
@@ -16,7 +17,7 @@ public class Launcher extends Application {
     public void start(Stage stage) {
         primaryStage = stage;
         game = new Game(Settings.ROWS, Settings.COLS);
-        GameView gameView = new GameView(game);
+        gameView = new GameView(game);
 
         stage.setScene(gameView.getScene());
         stage.show();

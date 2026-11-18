@@ -13,9 +13,9 @@ public class GameView {
     private final Scene scene;
     private final GridPane grid = new GridPane();
     private final Game game;
-    private final static Text playedDuration = new Text("Time:\n00:00");
-    private final static Text flagsLegs = new Text("Bombs left:\n" + "0");
-    public static Button resetButton;
+    private final Text playedDuration = new Text("Time:\n00:00");
+    private final Text flagsLegs = new Text("Bombs left:\n" + "0");
+    public Button resetButton;
 
     public GameView(Game game) {
         this.game = game;
@@ -65,11 +65,11 @@ public class GameView {
 
 
 
-    public static void updateCurrentTime(int seconds) {
+    public void updateCurrentTime(int seconds) {
         playedDuration.setText("Time:\n" + String.format("%02d",seconds/60) + ":" + String.format("%02d", seconds%60));
     }
 
-    public static void updateFlagsLeft() {
+    public void updateFlagsLeft() {
         flagsLegs.setText("Flags:\n" + String.format("%02d", Settings.BOMBS - Launcher.game.flagsPlaced()));
     }
 

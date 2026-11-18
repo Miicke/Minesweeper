@@ -56,7 +56,7 @@ public class Cell extends Button {
                 flag = true;
                 setText("\uD83D\uDEA9");
             }
-            GameView.updateFlagsLeft();
+            Launcher.gameView.updateFlagsLeft();
             return;
         }
         if (flag)
