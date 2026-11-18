@@ -41,12 +41,7 @@ public class GameView {
         header.getChildren().addAll(flagsLegs, resetButton, playedDuration);
 
         grid.setAlignment(Pos.CENTER);
-        grid.setStyle("-fx-border-width: 1px;" +
-                " -fx-border-style: none;" +
-                " -fx-border-radius: 0;" +
-                " -fx-background-radius: 0;" +
-                " -fx-focus-color: transparent;" +
-                " -fx-faint-focus-color: transparent;");
+        grid.setStyle(" -fx-focus-color: transparent; -fx-faint-focus-color: transparent;");
 
         //Initialize cell grid
         for (int i = 0; i < Settings.ROWS; i++) {
