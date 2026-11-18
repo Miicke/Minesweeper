@@ -2,7 +2,7 @@ package com.miicke.minesweeper;
 
 public class Timer {
 
-    public int secondsPassed = 0;
+    private int secondsPassed = 0;
 
     public int getSecondsPassed() {
         return secondsPassed;
@@ -11,8 +11,7 @@ public class Timer {
         try {
             while(!Thread.currentThread().isInterrupted()) {
                 Thread.sleep(1000);
-                secondsPassed++;
-                Launcher.gameView.updateCurrentTime(secondsPassed);
+                Launcher.gameView.updateCurrentTime(secondsPassed++);
             }
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();

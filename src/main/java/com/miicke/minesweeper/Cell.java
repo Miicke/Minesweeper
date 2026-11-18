@@ -18,13 +18,13 @@ public class Cell extends Button {
         if(Launcher.game.hasClearedBoard()){
             Launcher.game.win();
         }
-        if (Launcher.game.getAdjacentBombs(this) > 0 ) {
-            int totalBombs = Launcher.game.getAdjacentBombs(this);
+        if (Launcher.game.getAdjacentBombsCount(this) > 0 ) {
+            int totalBombs = Launcher.game.getAdjacentBombsCount(this);
             setText(String.valueOf(totalBombs));
         }
         setDisable(true);
 
-        setStyle("-fx-background-color: #BBBBBB; -fx-opacity: 1.0; -fx-background-radius: 0;");
+        setStyle("-fx-background-color: #BBBBBB; -fx-opacity: 1.0;");
     }
 
     public boolean isRevealed() {

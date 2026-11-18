@@ -49,8 +49,8 @@ public class GameView {
                 Cell cell = new Cell();
                 cell.setMinSize(36,36);
                 cell.setMaxSize(36,36);
-                Game.cells[i][j] = cell; //Add cell to game object
-                grid.add(Game.cells[i][j], i, j);
+                game.cells[i][j] = cell; //Add cell to game object
+                grid.add(game.cells[i][j], i, j);
 
             }
         }

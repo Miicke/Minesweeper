@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Random;
 
 public class Game {
-    static public Cell[][] cells;
+    public Cell[][] cells;
     Random rand = new Random();
     public boolean isPlaying = false;
     Timer timer = new Timer();
@@ -94,7 +94,7 @@ public class Game {
     }
 
     public void clearAdjacentCells(Cell cell) {
-        if(getAdjacentBombs(cell) > 0)
+        if(getAdjacentBombsCount(cell) > 0)
             return;
         List<Cell> adjacentCells = getAdjacentCells(cell);
         if (adjacentCells == null)
@@ -104,14 +104,14 @@ public class Game {
             if(c.isRevealed())
                 continue;
             c.reveal();
-            if(getAdjacentBombs(c) == 0 && getAdjacentFlags(c) == 0) {
+            if(getAdjacentBombsCount(c) == 0 && getAdjacentFlags(c) == 0) {
                 clearAdjacentCells(c);
             }
         }
 
     }
 
-    public int getAdjacentBombs(Cell cell) {
+    public int getAdjacentBombsCount(Cell cell) {
         int totalBombs = 0;
         int[] cellPos = findCellPos(cell);
         if (cellPos == null)
