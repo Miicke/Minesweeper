@@ -3,18 +3,18 @@ package com.miicke.minesweeper;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import javafx.scene.text.Text;
 
 public class GameView {
 
     private final Scene scene;
     private final GridPane grid = new GridPane();
     private final Game game;
-    private final Text playedDuration = new Text("Time:\n00:00");
-    private final Text flagsLegs = new Text("Bombs left:\n" + "0");
+    private final Label playedDuration = new Label("Times:\n00:00");
+    private final Label flagsLegs = new Label("Bombs:\n0");
     public Button resetButton;
 
     public GameView(Game game) {
@@ -22,6 +22,21 @@ public class GameView {
 
         VBox layout = createLayout();
         this.scene = new Scene(layout, 360, 600);
+
+        playedDuration.setMinWidth(110);
+        playedDuration.setPrefWidth(110);
+        playedDuration.setMaxWidth(110);
+
+        resetButton.setMinWidth(48);
+        resetButton.setPrefSize(48,48);
+        resetButton.setMaxWidth(48);
+
+        flagsLegs.setMinWidth(110);
+        flagsLegs.setPrefWidth(110);
+        flagsLegs.setMaxWidth(110);
+
+        playedDuration.setFont(Settings.textFont);
+        flagsLegs.setFont(Settings.textFont);
     }
 
     public VBox createLayout() {
@@ -36,7 +51,6 @@ public class GameView {
 
         resetButton = new Button("\uD83D\uDE00");
         resetButton.setOnAction(event -> game.resetGame());
-
         header.setStyle("-fx-font: normal bold 20px 'Arial'");
         header.getChildren().addAll(flagsLegs, resetButton, playedDuration);
 
@@ -65,7 +79,7 @@ public class GameView {
     }
 
     public void updateFlagsLeft() {
-        flagsLegs.setText("Flags:\n" + String.format("%02d", Settings.BOMBS - Launcher.game.flagsPlaced()));
+        flagsLegs.setText("Bombs:\n" + String.format("%02d", Settings.BOMBS - Launcher.game.flagsPlaced()));
     }
 
     public Scene getScene() {

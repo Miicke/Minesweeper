@@ -3,8 +3,6 @@ package com.miicke.minesweeper;
 import javafx.scene.control.Button;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.text.Font;
-import javafx.scene.text.FontWeight;
 
 public class Cell extends Button {
     private boolean bomb = false;
@@ -24,7 +22,7 @@ public class Cell extends Button {
         }
         setDisable(true);
 
-        setStyle("-fx-background-color: #BBBBBB; -fx-opacity: 1.0;");
+        setStyle("-fx-background-color: #BBBBBB; -fx-opacity: 1.0; -fx-background-radius: 0;");
     }
 
     public boolean isRevealed() {
@@ -37,7 +35,7 @@ public class Cell extends Button {
 
     public Cell() {
         super();
-        setFont(Font.font("Arial", FontWeight.BOLD, 12));
+//        setFont(Settings.cellFont);
         reset();
         setOnMouseClicked(this::onClick);
     }
@@ -54,6 +52,7 @@ public class Cell extends Button {
                 setText("");
             else
                 setText("\uD83D\uDEA9");
+
 
             flag = !flag;
             Launcher.gameView.updateFlagsLeft();

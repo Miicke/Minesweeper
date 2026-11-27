@@ -1,5 +1,7 @@
 package com.miicke.minesweeper;
 
+import javafx.application.Platform;
+
 public class Timer {
 
     private int secondsPassed = 0;
@@ -11,7 +13,7 @@ public class Timer {
         try {
             while(!Thread.currentThread().isInterrupted()) {
                 Thread.sleep(1000);
-                Launcher.gameView.updateCurrentTime(secondsPassed++);
+                Platform.runLater(() -> Launcher.gameView.updateCurrentTime(secondsPassed++));
             }
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
