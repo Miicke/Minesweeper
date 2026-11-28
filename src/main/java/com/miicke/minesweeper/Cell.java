@@ -22,7 +22,7 @@ public class Cell extends Button {
         }
         setDisable(true);
 
-        setStyle("-fx-background-color: #BBBBBB; -fx-opacity: 1.0; -fx-background-radius: 0;");
+        setStyle(Settings.CELL_STYLE_REVEALED);
     }
 
     public boolean isRevealed() {
@@ -35,7 +35,6 @@ public class Cell extends Button {
 
     public Cell() {
         super();
-//        setFont(Settings.cellFont);
         reset();
         setOnMouseClicked(this::onClick);
     }
@@ -45,6 +44,8 @@ public class Cell extends Button {
             return;
 
         if(e.getButton() == MouseButton.SECONDARY) {
+            if(Launcher.game.flagsPlaced() >= Settings.BOMBS && !flag)
+                return;
             if (!Launcher.game.isPlaying)
                 return;
 
@@ -52,7 +53,6 @@ public class Cell extends Button {
                 setText("");
             else
                 setText("\uD83D\uDEA9");
-
 
             flag = !flag;
             Launcher.gameView.updateFlagsLeft();
@@ -77,11 +77,7 @@ public class Cell extends Button {
 
     public void reset() {
         setText("");
-        setStyle("-fx-border-color: black;" +
-                " -fx-border-width: 1px;" +
-                " -fx-border-style: solid;" +
-                " -fx-border-radius: 0;" +
-                " -fx-background-radius: 0;");
+        setStyle(Settings.CELL_STYLE_START);
         setDisable(false);
         bomb = false;
         flag = false;

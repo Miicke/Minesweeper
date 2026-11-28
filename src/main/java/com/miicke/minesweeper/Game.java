@@ -154,7 +154,7 @@ public class Game {
     public void gameOver(Cell clickedCell) {
         for (int i = 0; i < Settings.ROWS; i++) {
             for (int j = 0; j < Settings.COLS; j++) {
-                clickedCell.setStyle("-fx-background-color: #AA0000;");
+                clickedCell.setStyle(Settings.GAME_OVER_BOMB_COLOR);
                 if(cells[i][j].isBomb())
                     cells[i][j].setText("\uD83D\uDCA3");
                 cells[i][j].setDisable(true);
@@ -184,6 +184,7 @@ public class Game {
             bestTime = timer.getSecondsPassed();
             Launcher.updateTitleScore();
         }
+        Launcher.gameView.setFlagsZero();
         timer.stop();
     }
 }

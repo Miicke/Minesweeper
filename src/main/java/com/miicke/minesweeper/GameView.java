@@ -42,7 +42,7 @@ public class GameView {
     public VBox createLayout() {
         VBox layout = new VBox();
         layout.setAlignment(Pos.TOP_CENTER);
-        layout.setStyle("-fx-background-color: #46545b");
+        layout.setStyle(Settings.BACKGROUND_CSS);
 
         HBox header = new HBox();
         header.setAlignment(Pos.CENTER);
@@ -51,7 +51,7 @@ public class GameView {
 
         resetButton = new Button("\uD83D\uDE00");
         resetButton.setOnAction(event -> game.resetGame());
-        header.setStyle("-fx-font: normal bold 20px 'Arial'");
+        //header.setStyle("-fx-font: normal bold 20px 'Arial'");
         header.getChildren().addAll(flagsLegs, resetButton, playedDuration);
 
         grid.setAlignment(Pos.CENTER);
@@ -80,6 +80,11 @@ public class GameView {
 
     public void updateFlagsLeft() {
         flagsLegs.setText("Bombs:\n" + String.format("%02d", Settings.BOMBS - Launcher.game.flagsPlaced()));
+    }
+
+    public void setFlagsZero() {
+        flagsLegs.setText("Bombs:\n00");
+
     }
 
     public Scene getScene() {
