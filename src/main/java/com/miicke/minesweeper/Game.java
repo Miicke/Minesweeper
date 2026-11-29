@@ -6,9 +6,11 @@ import java.util.Random;
 
 public class Game {
     public Cell[][] cells;
-    Random rand = new Random();
+    private final Random rand = new Random();
     public boolean isPlaying = false;
-    Timer timer = new Timer();
+    private boolean gameOver = false;
+    private boolean hasWon = false;
+    private final Timer timer = new Timer();
     private Difficulty difficulty;
 
     public int getBestTime(Difficulty difficulty) {
@@ -79,8 +81,10 @@ public class Game {
                 cells[i][j].reset();
             }
         }
-        Launcher.gameView.resetButton.setText("\uD83D\uDE00");
+        Launcher.gameView.setRestartButtonAlive();
         Launcher.gameView.updateCurrentTime(0);
+        gameOver = false;
+        hasWon = false;
         timer.stop();
     }
 
@@ -176,16 +180,16 @@ public class Game {
     }
 
     public void gameOver(Cell clickedCell) {
+        gameOver = true;
         for (int i = 0; i < Settings.ROWS; i++) {
             for (int j = 0; j < Settings.COLS; j++) {
                 clickedCell.setStyle(Settings.GAME_OVER_BOMB_COLOR);
                 if(cells[i][j].isBomb())
-                    cells[i][j].setText("\uD83D\uDCA3");
-                cells[i][j].setDisable(true);
+                    cells[i][j].setExplodeSprite();
             }
         }
         timer.stop();
-        Launcher.gameView.resetButton.setText("\uD83D\uDE35");
+        Launcher.gameView.setRestartButtonDead();
     }
 
     public boolean hasClearedBoard() {
@@ -199,17 +203,17 @@ public class Game {
     }
 
     public void win() {
-        System.out.println("You won!");
+        hasWon = true;
         for (Cell[] cell : cells)
             for(Cell c : cell)
                 if(c.isBomb()){
-                    c.setText("★");
-                    c.setDisable(true);
+                    c.setBombSprite();
                 }
         if(getBestTime(difficulty) > timer.getSecondsPassed()) {
             setBestTime(difficulty, timer.getSecondsPassed());
         }
         Launcher.gameView.setFlagsZero();
+        Launcher.gameView.setRestartButtonWon();
         timer.stop();
     }
 
@@ -241,6 +245,14 @@ public class Game {
         Launcher.primaryStage.setScene(Launcher.gameView.getScene());
         Launcher.updateTitleScore(difficulty);
         resetGame();
+    }
+
+    public boolean isHasWon() {
+        return hasWon;
+    }
+
+    public boolean isGameOver() {
+        return gameOver;
     }
 
     public enum Difficulty {

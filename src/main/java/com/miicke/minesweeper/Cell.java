@@ -1,13 +1,23 @@
 package com.miicke.minesweeper;
 
 import javafx.scene.control.Button;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
+
+import java.util.Objects;
 
 public class Cell extends Button {
     private boolean bomb = false;
     private boolean flag = false;
     private boolean revealed = false;
+    private final ImageView imageView = new ImageView();
+
+    private final Image flagSprite = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/sprites/flag.png")));
+    private final Image explosionSprite = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/sprites/explosion.png")));
+    private final Image bombSprite = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/sprites/bomb.png")));
+
 
     public void reveal() {
         if (isRevealed() || isBomb() || isFlag())
@@ -37,10 +47,14 @@ public class Cell extends Button {
         super();
         reset();
         setOnMouseClicked(this::onClick);
+        setGraphic(imageView);
+        setFont(Settings.gridFont);
+
+        imageView.setPreserveRatio(true);
     }
 
     public void onClick(MouseEvent e) {
-        if(isDisabled())
+        if(isDisabled() || Launcher.game.isGameOver() || Launcher.game.isHasWon())
             return;
 
         if(e.getButton() == MouseButton.SECONDARY) {
@@ -50,9 +64,9 @@ public class Cell extends Button {
                 return;
 
             if (flag)
-                setText("");
+                imageView.setImage(null);
             else
-                setText("\uD83D\uDEA9");
+                imageView.setImage(flagSprite);
 
             flag = !flag;
             Launcher.gameView.updateFlagsLeft();
@@ -76,6 +90,7 @@ public class Cell extends Button {
     }
 
     public void reset() {
+        imageView.setImage(null);
         setText("");
         setStyle(Settings.CELL_STYLE_START);
         setDisable(false);
@@ -92,4 +107,11 @@ public class Cell extends Button {
         bomb = true;
     }
 
+    public void setExplodeSprite() {
+        imageView.setImage(explosionSprite);
+    }
+
+    public void setBombSprite() {
+        imageView.setImage(bombSprite);
+    }
 }
