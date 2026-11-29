@@ -9,11 +9,34 @@ public class Game {
     Random rand = new Random();
     public boolean isPlaying = false;
     Timer timer = new Timer();
-    private int bestTime = 9999;
+    private Difficulty difficulty;
 
-    public int getBestTime() {
-        return bestTime;
+    public int getBestTime(Difficulty difficulty) {
+        switch(difficulty) {
+            case EASY -> {
+                return Settings.bestTimeEasy;
+            }
+            case MEDIUM -> {
+                return Settings.bestTimeMedium;
+            }
+            case HARD -> {
+                return Settings.bestTimeHard;
+            }
+            default -> {
+                return 9999;
+            }
+        }
     }
+
+    public void setBestTime(Difficulty difficulty, int time) {
+        switch(difficulty) {
+            case EASY ->  Settings.bestTimeEasy = time;
+            case MEDIUM -> Settings.bestTimeMedium = time;
+            case HARD -> Settings.bestTimeHard = time;
+        }
+        Launcher.updateTitleScore(difficulty);
+    }
+
 
     public int flagsPlaced() {
         int flags = 0;
@@ -25,8 +48,9 @@ public class Game {
         return flags;
     }
 
-    public Game(int rows, int columns) {
+    public Game(int rows, int columns, Difficulty difficulty) {
         cells = new Cell[rows][columns];
+        setDifficulty(difficulty);
     }
 
     public void placeBombs(Cell clicked) {
@@ -178,13 +202,48 @@ public class Game {
         System.out.println("You won!");
         for (Cell[] cell : cells)
             for(Cell c : cell)
-                if(c.isBomb())
+                if(c.isBomb()){
                     c.setText("★");
-        if(bestTime > timer.getSecondsPassed()) {
-            bestTime = timer.getSecondsPassed();
-            Launcher.updateTitleScore();
+                    c.setDisable(true);
+                }
+        if(getBestTime(difficulty) > timer.getSecondsPassed()) {
+            setBestTime(difficulty, timer.getSecondsPassed());
         }
         Launcher.gameView.setFlagsZero();
         timer.stop();
+    }
+
+    public void setDifficulty(Difficulty difficulty) {
+        this.difficulty = difficulty;
+        switch(difficulty) {
+            case EASY:
+                Settings.ROWS = 9;
+                Settings.COLS = 9;
+                Settings.BOMBS = (int) (Settings.COLS * Settings.ROWS * .09);
+                break;
+            case MEDIUM:
+                Settings.ROWS = 14;
+                Settings.COLS = 14;
+                Settings.BOMBS = (int) (Settings.COLS * Settings.ROWS * .13);
+                break;
+            case HARD:
+                Settings.ROWS = 14;
+                Settings.COLS = 20;
+                Settings.BOMBS = (int) (Settings.COLS * Settings.ROWS * .2);
+                break;
+        }
+
+        Settings.SCENE_WIDTH = Settings.ROWS * Settings.cellSize + 50;
+        Settings.SCENE_HEIGHT = Settings.COLS * Settings.cellSize + 140;
+
+        cells = new Cell[Settings.ROWS][Settings.COLS];
+        Launcher.gameView = new GameView(this, difficulty);
+        Launcher.primaryStage.setScene(Launcher.gameView.getScene());
+        Launcher.updateTitleScore(difficulty);
+        resetGame();
+    }
+
+    public enum Difficulty {
+        EASY, MEDIUM, HARD
     }
 }
